@@ -1,0 +1,130 @@
+:root {
+    color-scheme: dark;
+    --sky: #1d1440;
+    --deep: #0f0a26;
+    --gold: #ffd27a;
+    --rose: #ff7d9c;
+    --ink: #f6efff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 30%, var(--sky), var(--deep) 75%) var(--deep);
+    color: var(--ink);
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    font-weight: 300;
+    text-align: center;
+    line-height: 2
+}
+
+main {
+    max-width: 30rem;
+    margin: auto;
+    padding: 2rem 1.2rem
+}
+
+h1 {
+    font: 400 2.6rem/1.5 Lalezar, Tahoma, sans-serif;
+    margin: 0;
+    color: var(--gold)
+}
+
+svg {
+    width: 100%;
+    overflow: visible
+}
+
+.star {
+    cursor: pointer;
+    outline: none
+}
+
+.star text {
+    font-size: 34px;
+    fill: var(--ink);
+    text-anchor: middle;
+    dominant-baseline: central;
+    transition: fill .4s
+}
+
+.star.on text {
+    fill: var(--gold)
+}
+
+.star:focus-visible text {
+    fill: var(--rose)
+}
+
+.star:not(.on) text {
+    animation: blink 2s ease-in-out infinite alternate
+}
+
+@keyframes blink {
+    to {
+        opacity: .35
+    }
+}
+
+line {
+    stroke: var(--rose);
+    stroke-width: 2;
+    stroke-linecap: round
+}
+
+#msg {
+    min-height: 4.5em;
+    font-size: 1.15rem;
+    font-weight: 500
+}
+
+#letter {
+    display: none;
+    border-top: 2px solid var(--rose);
+    padding-top: 1rem;
+    font-size: 1.1rem
+}
+
+button {
+    font: 500 1.1rem Vazirmatn, Tahoma, sans-serif;
+    background: var(--rose);
+    color: var(--deep);
+    border: 0;
+    border-radius: 99px;
+    padding: .6rem 2rem;
+    cursor: pointer
+}
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden
+}
+
+#hearts i {
+    position: absolute;
+    bottom: -2em;
+    font-style: normal;
+    color: var(--rose);
+    animation: up 4s linear forwards
+}
+
+@keyframes up {
+    to {
+        transform: translateY(-115vh)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important
+    }
+
+    #hearts {
+        display: none
+    }
+}
